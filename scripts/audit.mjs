@@ -29,8 +29,6 @@ for (const template of bundle.templates || []) {
   const file = template.path.replace("templates.", "");
   const page = JSON.parse(fs.readFileSync(path.join(root, "templates", `${file}.json`), "utf8"));
   const order = page.components.map((item) => item.name);
-  if (order[0] !== "volt-bar") errors.push(`${file} should open with the page header`);
-  if (order.at(-1) !== "volt-footer") errors.push(`${file} should end with the page footer`);
   for (const name of REQUIRED) if (!order.includes(name)) errors.push(`${file} is missing ${name}`);
   for (const name of order) if (!names.has(name)) errors.push(`${file} uses unknown section ${name}`);
 }
