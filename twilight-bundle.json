@@ -4895,20 +4895,20 @@
         {
             "id": "22ffe254-4cb9-4d5a-92e3-444e2115ecae",
             "path": "templates.quwa",
-            "category_id": "",
+            "category_id": 287586442,
             "primary_color": "#d4ff3f",
-            "thumbnail": "",
-            "is_default": true,
-            "public_preview_url": "https://salla.design/preview/s/6cili5ig4ymi/quwa"
+            "thumbnail": null,
+            "public_preview_url": "https://salla.design/preview/s/6cili5ig4ymi/quwa",
+            "is_default": true
         },
         {
             "id": "234185c0-ee92-44de-87f5-cc8a60b30091",
             "path": "templates.khutta",
-            "category_id": "",
+            "category_id": null,
             "primary_color": "#08090a",
-            "thumbnail": "",
-            "is_default": false,
-            "public_preview_url": "https://salla.design/preview/s/6cili5ig4ymi/khutta"
+            "thumbnail": null,
+            "public_preview_url": "https://salla.design/preview/s/6cili5ig4ymi/khutta",
+            "is_default": false
         }
     ]
 }
