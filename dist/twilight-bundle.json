@@ -4897,16 +4897,18 @@
             "path": "templates.quwa",
             "category_id": "",
             "primary_color": "#d4ff3f",
-            "thumbnail": "",
-            "is_default": true
+            "thumbnail": "templates-thumbs/22ffe254-4cb9-4d5a-92e3-444e2115ecae.jpg",
+            "is_default": true,
+            "public_preview_url": "https://salla.design/preview/s/6cili5ig4ymi/quwa"
         },
         {
             "id": "234185c0-ee92-44de-87f5-cc8a60b30091",
             "path": "templates.khutta",
             "category_id": "",
             "primary_color": "#08090a",
-            "thumbnail": "",
-            "is_default": false
+            "thumbnail": "templates-thumbs/234185c0-ee92-44de-87f5-cc8a60b30091.jpg",
+            "is_default": false,
+            "public_preview_url": "https://salla.design/preview/s/6cili5ig4ymi/khutta"
         }
     ]
 }
