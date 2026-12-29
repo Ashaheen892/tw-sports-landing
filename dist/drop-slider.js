@@ -244,8 +244,21 @@ function markEditing() {
   }
 }
 __name(markEditing, "markEditing");
+function lazyMode() {
+  return document.documentElement.dataset.lpEditing === "0" ? "lazy" : "eager";
+}
+__name(lazyMode, "lazyMode");
+function markOnPrimary() {
+  const root = document.documentElement, css2 = getComputedStyle(root);
+  if (css2.getPropertyValue("--color-primary-reverse").trim() || !css2.getPropertyValue("--color-primary").trim()) return;
+  const probe = document.createElement("i");
+  probe.style.cssText = "display:none;color:var(--color-primary)", root.appendChild(probe);
+  const [r, g, b] = (getComputedStyle(probe).color.match(/[\d.]+/g) || ["0", "0", "0"]).map(Number);
+  probe.remove(), root.style.setProperty("--sp-on-primary", (r * 299 + g * 587 + b * 114) / 1e3 > 150 ? "#121500" : "#ffffff");
+}
+__name(markOnPrimary, "markOnPrimary");
 function injectStyles(id, css2) {
-  markEditing();
+  markEditing(), markOnPrimary();
   let style = document.getElementById(id);
   style || (style = document.createElement("style"), style.id = id, document.head.appendChild(style)), style.textContent !== css2 && (style.textContent = css2);
 }
@@ -279,10 +292,10 @@ body:has(.sp-host) { background: #f4f6f1; }
   display: inline-flex; align-items: center; justify-content: center; gap: .5rem;
   min-height: 3rem; padding: .75rem 1.75rem; border-radius: var(--r); border: 0; cursor: pointer;
   font: inherit; font-weight: 700; font-size: 1rem; line-height: 1.2; text-decoration: none;
-  background: var(--color-primary, var(--volt)); color: var(--color-primary-reverse, var(--volt-ink));
+  background: var(--color-primary, var(--volt)); color: var(--color-primary-reverse, var(--sp-on-primary, var(--volt-ink)));
   transition: transform .16s, opacity .2s;
 }
-.sp-root a.sp-btn:hover, .sp-root button.sp-btn:hover { transform: translateY(-1px); opacity: .92; background: var(--color-primary, var(--volt)); color: var(--color-primary-reverse, var(--volt-ink)); }
+.sp-root a.sp-btn:hover, .sp-root button.sp-btn:hover { transform: translateY(-1px); opacity: .92; background: var(--color-primary, var(--volt)); color: var(--color-primary-reverse, var(--sp-on-primary, var(--volt-ink))); }
 .sp-root a.sp-btn.ghost, .sp-root button.sp-btn.ghost { background: transparent; color: var(--ink); box-shadow: inset 0 0 0 1.5px var(--line-2); }
 .sp-root a.sp-btn.ghost:hover, .sp-root button.sp-btn.ghost:hover { box-shadow: inset 0 0 0 1.5px var(--volt); color: var(--accent); background: transparent; }
 .sp-root :focus-visible { outline: 3px solid var(--volt); outline-offset: 2px; }
@@ -296,8 +309,8 @@ body:has(.sp-host) { background: #f4f6f1; }
   .sp-sec { padding-block: 3.5rem; }
   .sp-h2 { font-size: 2.25rem; }
 }
-.sp-rev { opacity: 0; transform: translateY(22px); transition: opacity .6s ease, transform .6s ease; }
-.sp-rev.in { opacity: 1; transform: none; }
+.sp-rev { transform: translateY(14px); transition: transform .6s ease; }
+.sp-rev.in { transform: none; }
 .sp-empty { padding: 1.2rem; border: 1px dashed var(--line-2); color: var(--muted); text-align: center; border-radius: var(--r); }
 @media (prefers-reduced-motion: reduce) {
   .sp-rev { opacity: 1; transform: none; transition: none; }
@@ -357,7 +370,7 @@ const css = `
   }
   media(slide, total) {
     const kind = Deck.kindOf(slide.video);
-    return kind === "image" ? slide.image ? html`<img src=${slide.image} alt=${slide.alt || slide.title} />` : nothing : kind === "frame" ? html`<iframe src=${frameSrc(slide.video)} title=${slide.alt || slide.title} allow="autoplay; encrypted-media; picture-in-picture" loading="lazy"></iframe>` : html`<video src=${slide.video} poster=${slide.image || nothing} .muted=${!this.deck.sound} autoplay playsinline preload="metadata" ?loop=${total < 2 || this.deck.reduced}
+    return kind === "image" ? slide.image ? html`<img src=${slide.image} alt=${slide.alt || slide.title} />` : nothing : kind === "frame" ? html`<iframe src=${frameSrc(slide.video)} title=${slide.alt || slide.title} allow="autoplay; encrypted-media; picture-in-picture" loading=${lazyMode()}></iframe>` : html`<video src=${slide.video} poster=${slide.image || nothing} .muted=${!this.deck.sound} autoplay playsinline preload="metadata" ?loop=${total < 2 || this.deck.reduced}
         aria-label=${slide.alt || slide.title} @timeupdate=${this.deck.progress} @ended=${() => this.deck.go(1)} @error=${this.deck.fail}></video>
       <button type="button" class="sp-drop-sound" @click=${() => this.deck.toggleSound()}>${this.deck.sound ? t({ ar: "كتم", en: "Mute" }) : t({ ar: "🔊 الصوت", en: "🔊 Sound" })}</button>`;
   }

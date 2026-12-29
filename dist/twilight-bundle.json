@@ -4,8 +4,8 @@
         "en": "Sports Collection"
     },
     "description": {
-        "ar": "صفحتان لمكملات رياضية. قوّة تعرض الخطة والمنتجات والتحاليل، وخطة تختصر الطريق إلى الحاسبة والعرض.",
-        "en": "Two landing pages for sports supplements. Quwa shows the plan, the products, and the lab steps. Khutta goes straight to the calculator and the offer."
+        "ar": "صفحتان لمكملات رياضية. قوّة تعرض الخطة والمنتجات والتحاليل، وخطة تبدأ بسلايدر العروض والحاسبة ثم المنتجات والنتائج.",
+        "en": "Two landing pages for sports supplements. Quwa shows the plan, the products, and the lab steps. Khutta opens with the offer slider and the calculator, then the products and results."
     },
     "author": {
         "name": "Saji",
@@ -13,7 +13,7 @@
         "url": "https://saji-tech.com/"
     },
     "author_email": "sajispprt@gmail.com",
-    "support_url": "https://github.com/Ashaheen892/tw-sports-landing",
+    "support_url": "https://saji-tech.com/",
     "repository": "https://github.com/Ashaheen892/tw-sports-landing",
     "features": [
         "landing-page-templates"
@@ -4895,7 +4895,7 @@
         {
             "id": "22ffe254-4cb9-4d5a-92e3-444e2115ecae",
             "path": "templates.quwa",
-            "category_id": "",
+            "category_id": 287586442,
             "primary_color": "#d4ff3f",
             "thumbnail": "templates-thumbs/22ffe254-4cb9-4d5a-92e3-444e2115ecae.jpg",
             "is_default": true,
@@ -4904,7 +4904,7 @@
         {
             "id": "234185c0-ee92-44de-87f5-cc8a60b30091",
             "path": "templates.khutta",
-            "category_id": "",
+            "category_id": 287586442,
             "primary_color": "#08090a",
             "thumbnail": "templates-thumbs/234185c0-ee92-44de-87f5-cc8a60b30091.jpg",
             "is_default": false,

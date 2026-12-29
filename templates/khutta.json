@@ -1616,6 +1616,1305 @@
       ]
     },
     {
+      "title": "شبكة المنتجات",
+      "icon": "sicon-box",
+      "name": "stack-grid",
+      "key": "943bca18-90e7-4933-82b5-6e6d5ad17707",
+      "image": "",
+      "props": {
+        "min-height": "640px"
+      },
+      "fields": [
+        {
+          "id": "anchor",
+          "type": "string",
+          "format": "text",
+          "label": "معرّف القسم في الرابط",
+          "icon": "sicon-format-text-alt",
+          "multilanguage": false,
+          "required": false,
+          "description": "يُستخدم في روابط الصفحة، مثل #stacks.",
+          "minLength": 0,
+          "maxLength": 80,
+          "value": "stacks"
+        },
+        {
+          "id": "kicker",
+          "type": "string",
+          "format": "text",
+          "label": "سطر صغير",
+          "icon": "sicon-format-text-alt",
+          "multilanguage": true,
+          "required": false,
+          "description": null,
+          "minLength": 0,
+          "maxLength": 180,
+          "value": {
+            "ar": "٠١ / المنتجات",
+            "en": "01 / products"
+          }
+        },
+        {
+          "id": "title",
+          "type": "string",
+          "format": "text",
+          "label": "العنوان",
+          "icon": "sicon-format-text-alt",
+          "multilanguage": true,
+          "required": false,
+          "description": null,
+          "minLength": 0,
+          "maxLength": 180,
+          "value": {
+            "ar": "ستة أساسات… لا رفوف مزدحمة",
+            "en": "Six staples. No crowded shelves."
+          }
+        },
+        {
+          "id": "text",
+          "type": "string",
+          "format": "textarea",
+          "label": "النص",
+          "icon": "sicon-paragraph",
+          "multilanguage": true,
+          "required": false,
+          "description": null,
+          "minLength": 0,
+          "maxLength": 1200,
+          "value": {
+            "ar": "لا نبيع ٢٠٠ صنفاً. نبيع ما له دليل، بجرعة فعّالة، وبمصدر معروف.",
+            "en": "Not 200 products. What has evidence, an effective dose, and a known source."
+          }
+        },
+        {
+          "id": "cards",
+          "type": "collection",
+          "format": "collection",
+          "required": true,
+          "minLength": 1,
+          "maxLength": 6,
+          "item_label": "منتج",
+          "fields": [
+            {
+              "id": "cards.tag",
+              "type": "string",
+              "format": "text",
+              "label": "شارة",
+              "icon": "sicon-format-text-alt",
+              "multilanguage": true,
+              "required": false,
+              "description": null,
+              "minLength": 0,
+              "maxLength": 40,
+              "value": {
+                "ar": "الأكثر مبيعاً",
+                "en": "Bestseller"
+              }
+            },
+            {
+              "id": "cards.image",
+              "type": "string",
+              "format": "image",
+              "label": "الصورة",
+              "icon": "sicon-image",
+              "required": false,
+              "description": "المقاس المقترح 800×500 بكسل. اتركها فارغة ليظهر الرمز.",
+              "value": ""
+            },
+            {
+              "id": "cards.mark",
+              "type": "string",
+              "format": "text",
+              "label": "رمز بديل للصورة",
+              "icon": "sicon-format-text-alt",
+              "multilanguage": true,
+              "required": false,
+              "description": null,
+              "minLength": 0,
+              "maxLength": 8,
+              "value": {
+                "ar": "🥛",
+                "en": "🥛"
+              }
+            },
+            {
+              "id": "cards.title",
+              "type": "string",
+              "format": "text",
+              "label": "الاسم",
+              "icon": "sicon-format-text-alt",
+              "multilanguage": true,
+              "required": false,
+              "description": null,
+              "minLength": 0,
+              "maxLength": 180,
+              "value": {
+                "ar": "واي آيزوليت",
+                "en": "Whey isolate"
+              }
+            },
+            {
+              "id": "cards.note",
+              "type": "string",
+              "format": "text",
+              "label": "الوصف",
+              "icon": "sicon-format-text-alt",
+              "multilanguage": true,
+              "required": false,
+              "description": null,
+              "minLength": 0,
+              "maxLength": 180,
+              "value": {
+                "ar": "٢٧ غ بروتين · ٠ غ سكر",
+                "en": "27 g protein · 0 g sugar"
+              }
+            },
+            {
+              "id": "cards.price",
+              "type": "string",
+              "format": "text",
+              "label": "السعر",
+              "icon": "sicon-format-text-alt",
+              "multilanguage": true,
+              "required": false,
+              "description": null,
+              "minLength": 0,
+              "maxLength": 30,
+              "value": {
+                "ar": "٢٤٩ ر.س",
+                "en": "SAR 249"
+              }
+            },
+            {
+              "id": "cards.compare",
+              "type": "string",
+              "format": "text",
+              "label": "السعر قبل الخصم",
+              "icon": "sicon-format-text-alt",
+              "multilanguage": true,
+              "required": false,
+              "description": null,
+              "minLength": 0,
+              "maxLength": 30,
+              "value": {
+                "ar": "٣١٠ ر.س",
+                "en": "SAR 310"
+              }
+            },
+            {
+              "id": "cards.url",
+              "type": "string",
+              "format": "text",
+              "label": "الرابط",
+              "icon": "sicon-link",
+              "multilanguage": false,
+              "required": false,
+              "description": "رابط داخل الصفحة مثل #plan، أو رابط كامل يبدأ بـ https.",
+              "minLength": 0,
+              "maxLength": 500,
+              "value": "#plan"
+            }
+          ],
+          "value": [
+            {
+              "cards.tag": {
+                "ar": "الأكثر مبيعاً",
+                "en": "Bestseller"
+              },
+              "cards.image": "https://images.pexels.com/photos/13779116/pexels-photo-13779116.jpeg?auto=compress&cs=tinysrgb&w=1400",
+              "cards.mark": {
+                "ar": "🥛",
+                "en": "🥛"
+              },
+              "cards.title": {
+                "ar": "واي آيزوليت",
+                "en": "Whey isolate"
+              },
+              "cards.note": {
+                "ar": "٢٧ غ بروتين · ٠ غ سكر · مُرشّح بالتبادل الأيوني ونسبة لاكتوز أقل من ١٪.",
+                "en": "27 g protein · 0 g sugar · ion-exchanged, lactose under 1%."
+              },
+              "cards.price": {
+                "ar": "٢٤٩ ر.س",
+                "en": "SAR 249"
+              },
+              "cards.compare": {
+                "ar": "٣١٠ ر.س",
+                "en": "SAR 310"
+              },
+              "cards.url": "#plan"
+            },
+            {
+              "cards.tag": {
+                "ar": "",
+                "en": ""
+              },
+              "cards.image": "https://images.pexels.com/photos/12625114/pexels-photo-12625114.jpeg?auto=compress&cs=tinysrgb&w=1400",
+              "cards.mark": {
+                "ar": "⚗️",
+                "en": "⚗️"
+              },
+              "cards.title": {
+                "ar": "كرياتين مونوهيدرات",
+                "en": "Creatine monohydrate"
+              },
+              "cards.note": {
+                "ar": "٥ غ لكل جرعة · Creapure مُصنّع في ألمانيا · بلا إضافات ولا محليات.",
+                "en": "5 g a serving · Creapure, made in Germany · no additives or sweeteners."
+              },
+              "cards.price": {
+                "ar": "١٢٩ ر.س",
+                "en": "SAR 129"
+              },
+              "cards.compare": {
+                "ar": "١٦٥ ر.س",
+                "en": "SAR 165"
+              },
+              "cards.url": "#plan"
+            },
+            {
+              "cards.tag": {
+                "ar": "",
+                "en": ""
+              },
+              "cards.image": "https://images.pexels.com/photos/15120889/pexels-photo-15120889.jpeg?auto=compress&cs=tinysrgb&w=1400",
+              "cards.mark": {
+                "ar": "🔥",
+                "en": "🔥"
+              },
+              "cards.title": {
+                "ar": "قبل التمرين",
+                "en": "Pre-workout"
+              },
+              "cards.note": {
+                "ar": "٢٠٠ ملغ كافيين · سيترولين ٦ غ · بيتا ألانين ٣.٢ غ بجرعات معلنة.",
+                "en": "200 mg caffeine · 6 g citrulline · 3.2 g beta-alanine, doses declared."
+              },
+              "cards.price": {
+                "ar": "١٥٩ ر.س",
+                "en": "SAR 159"
+              },
+              "cards.compare": {
+                "ar": "١٩٥ ر.س",
+                "en": "SAR 195"
+              },
+              "cards.url": "#plan"
+            },
+            {
+              "cards.tag": {
+                "ar": "",
+                "en": ""
+              },
+              "cards.image": "https://images.pexels.com/photos/13534598/pexels-photo-13534598.jpeg?auto=compress&cs=tinysrgb&w=1400",
+              "cards.mark": {
+                "ar": "🐟",
+                "en": "🐟"
+              },
+              "cards.title": {
+                "ar": "أوميغا ٣ مركّز",
+                "en": "Concentrated omega-3"
+              },
+              "cards.note": {
+                "ar": "١٠٠٠ ملغ EPA+DHA · زيت سمك مُنقّى من المعادن الثقيلة.",
+                "en": "1,000 mg EPA+DHA · fish oil screened for heavy metals."
+              },
+              "cards.price": {
+                "ar": "٩٩ ر.س",
+                "en": "SAR 99"
+              },
+              "cards.compare": {
+                "ar": "١٢٥ ر.س",
+                "en": "SAR 125"
+              },
+              "cards.url": "#plan"
+            },
+            {
+              "cards.tag": {
+                "ar": "",
+                "en": ""
+              },
+              "cards.image": "https://images.pexels.com/photos/3850701/pexels-photo-3850701.jpeg?auto=compress&cs=tinysrgb&w=1400",
+              "cards.mark": {
+                "ar": "🧲",
+                "en": "🧲"
+              },
+              "cards.title": {
+                "ar": "مغنيسيوم جلايسينات",
+                "en": "Magnesium glycinate"
+              },
+              "cards.note": {
+                "ar": "٤٠٠ ملغ · شكل عالي الامتصاص يدعم النوم والاستشفاء.",
+                "en": "400 mg · a well-absorbed form for sleep and recovery."
+              },
+              "cards.price": {
+                "ar": "٨٩ ر.س",
+                "en": "SAR 89"
+              },
+              "cards.compare": {
+                "ar": "١١٠ ر.س",
+                "en": "SAR 110"
+              },
+              "cards.url": "#plan"
+            },
+            {
+              "cards.tag": {
+                "ar": "",
+                "en": ""
+              },
+              "cards.image": "https://images.pexels.com/photos/16513595/pexels-photo-16513595.jpeg?auto=compress&cs=tinysrgb&w=1400",
+              "cards.mark": {
+                "ar": "🎽",
+                "en": "🎽"
+              },
+              "cards.title": {
+                "ar": "مستلزمات التدريب",
+                "en": "Training gear"
+              },
+              "cards.note": {
+                "ar": "أحزمة رفع · ستربس · شيكر معدني · قفازات بقبضة مانعة للانزلاق.",
+                "en": "Lifting belts, straps, a metal shaker, and grip gloves."
+              },
+              "cards.price": {
+                "ar": "٧٩ ر.س",
+                "en": "SAR 79"
+              },
+              "cards.compare": {
+                "ar": "١٠٥ ر.س",
+                "en": "SAR 105"
+              },
+              "cards.url": "#plan"
+            }
+          ]
+        },
+        {
+          "id": "bg_color",
+          "type": "string",
+          "format": "color",
+          "inputType": "color",
+          "label": "لون الخلفية",
+          "icon": "sicon-format-fill",
+          "required": false,
+          "description": null,
+          "value": ""
+        },
+        {
+          "id": "color_scheme",
+          "type": "items",
+          "format": "dropdown-list",
+          "source": "Manual",
+          "label": "وضع الألوان",
+          "icon": "sicon-list",
+          "required": false,
+          "description": "التلقائي يعرض القسم فاتحاً. اختر داكن دائماً لقسم بلون داكن.",
+          "options": [
+            {
+              "label": "تلقائي (فاتح)",
+              "value": "auto",
+              "key": "b5be2661-56fa-4e98-acd8-9d25e4671994"
+            },
+            {
+              "label": "فاتح دائماً",
+              "value": "light",
+              "key": "46c4c561-9252-43c0-9cb2-ea2cec3f8b9a"
+            },
+            {
+              "label": "داكن دائماً",
+              "value": "dark",
+              "key": "a7c50b53-8c83-47c9-a437-8d4d7746f5d2"
+            }
+          ],
+          "selected": [
+            {
+              "label": "تلقائي (فاتح)",
+              "value": "auto",
+              "key": "b5be2661-56fa-4e98-acd8-9d25e4671994"
+            }
+          ],
+          "value": [
+            {
+              "label": "تلقائي (فاتح)",
+              "value": "auto",
+              "key": "b5be2661-56fa-4e98-acd8-9d25e4671994"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "النتائج والآراء",
+      "icon": "sicon-chat",
+      "name": "result-notes",
+      "key": "f5b88a43-b476-416e-9f58-4fedddc2ffae",
+      "image": "",
+      "props": {
+        "min-height": "640px"
+      },
+      "fields": [
+        {
+          "id": "anchor",
+          "type": "string",
+          "format": "text",
+          "label": "معرّف القسم في الرابط",
+          "icon": "sicon-format-text-alt",
+          "multilanguage": false,
+          "required": false,
+          "description": null,
+          "minLength": 0,
+          "maxLength": 80,
+          "value": "reviews"
+        },
+        {
+          "id": "kicker",
+          "type": "string",
+          "format": "text",
+          "label": "سطر صغير",
+          "icon": "sicon-format-text-alt",
+          "multilanguage": true,
+          "required": false,
+          "description": null,
+          "minLength": 0,
+          "maxLength": 180,
+          "value": {
+            "ar": "٠٥ / النتائج",
+            "en": "05 / results"
+          }
+        },
+        {
+          "id": "title",
+          "type": "string",
+          "format": "text",
+          "label": "العنوان",
+          "icon": "sicon-format-text-alt",
+          "multilanguage": true,
+          "required": false,
+          "description": null,
+          "minLength": 0,
+          "maxLength": 180,
+          "value": {
+            "ar": "من استخدم الخطة فعلاً",
+            "en": "People who actually used the plan"
+          }
+        },
+        {
+          "id": "stats",
+          "type": "collection",
+          "format": "collection",
+          "required": false,
+          "minLength": 0,
+          "maxLength": 4,
+          "item_label": "رقم",
+          "fields": [
+            {
+              "id": "stats.value",
+              "type": "string",
+              "format": "text",
+              "label": "الرقم",
+              "icon": "sicon-format-text-alt",
+              "multilanguage": true,
+              "required": false,
+              "description": null,
+              "minLength": 0,
+              "maxLength": 20,
+              "value": {
+                "ar": "١٤٢٠٠+",
+                "en": "14,200+"
+              }
+            },
+            {
+              "id": "stats.label",
+              "type": "string",
+              "format": "text",
+              "label": "الوصف",
+              "icon": "sicon-format-text-alt",
+              "multilanguage": true,
+              "required": false,
+              "description": null,
+              "minLength": 0,
+              "maxLength": 40,
+              "value": {
+                "ar": "خطة مبنية",
+                "en": "plans built"
+              }
+            }
+          ],
+          "value": [
+            {
+              "stats.value": {
+                "ar": "١٤٢٠٠+",
+                "en": "14,200+"
+              },
+              "stats.label": {
+                "ar": "خطة مبنية",
+                "en": "plans built"
+              }
+            },
+            {
+              "stats.value": {
+                "ar": "٩٨.٤٪",
+                "en": "98.4%"
+              },
+              "stats.label": {
+                "ar": "نقاء البروتين المُقاس",
+                "en": "measured protein purity"
+              }
+            },
+            {
+              "stats.value": {
+                "ar": "٤.٨",
+                "en": "4.8"
+              },
+              "stats.label": {
+                "ar": "تقييم العملاء من ٥",
+                "en": "customer rating out of 5"
+              }
+            },
+            {
+              "stats.value": {
+                "ar": "٠",
+                "en": "0"
+              },
+              "stats.label": {
+                "ar": "مواد محظورة",
+                "en": "banned substances"
+              }
+            }
+          ]
+        },
+        {
+          "id": "notes",
+          "type": "collection",
+          "format": "collection",
+          "required": true,
+          "minLength": 1,
+          "maxLength": 8,
+          "item_label": "رأي",
+          "fields": [
+            {
+              "id": "notes.stars",
+              "type": "string",
+              "format": "text",
+              "label": "النجوم",
+              "icon": "sicon-format-text-alt",
+              "multilanguage": true,
+              "required": false,
+              "description": null,
+              "minLength": 0,
+              "maxLength": 12,
+              "value": {
+                "ar": "★★★★★",
+                "en": "★★★★★"
+              }
+            },
+            {
+              "id": "notes.quote",
+              "type": "string",
+              "format": "textarea",
+              "label": "النص",
+              "icon": "sicon-paragraph",
+              "multilanguage": true,
+              "required": false,
+              "description": null,
+              "minLength": 0,
+              "maxLength": 1200,
+              "value": {
+                "ar": "أول مرة أعرف كم غرام بروتين أحتاج.",
+                "en": "The first time I knew the protein in grams."
+              }
+            },
+            {
+              "id": "notes.name",
+              "type": "string",
+              "format": "text",
+              "label": "الاسم",
+              "icon": "sicon-format-text-alt",
+              "multilanguage": true,
+              "required": false,
+              "description": null,
+              "minLength": 0,
+              "maxLength": 180,
+              "value": {
+                "ar": "محمد الزهراني",
+                "en": "Mohammed Al-Zahrani"
+              }
+            },
+            {
+              "id": "notes.meta",
+              "type": "string",
+              "format": "text",
+              "label": "السطر الصغير",
+              "icon": "sicon-format-text-alt",
+              "multilanguage": true,
+              "required": false,
+              "description": null,
+              "minLength": 0,
+              "maxLength": 80,
+              "value": {
+                "ar": "الرياض · ستاك الضخامة",
+                "en": "Riyadh · mass stack"
+              }
+            },
+            {
+              "id": "notes.initial",
+              "type": "string",
+              "format": "text",
+              "label": "الحرف",
+              "icon": "sicon-format-text-alt",
+              "multilanguage": true,
+              "required": false,
+              "description": null,
+              "minLength": 0,
+              "maxLength": 4,
+              "value": {
+                "ar": "م",
+                "en": "M"
+              }
+            }
+          ],
+          "value": [
+            {
+              "notes.stars": {
+                "ar": "★★★★★",
+                "en": "★★★★★"
+              },
+              "notes.quote": {
+                "ar": "أول مرة أعرف كم غرام بروتين أحتاج بالضبط بدل التخمين. زدت ٤ كيلو كتلة في ١١ أسبوعاً والدهون تقريباً ثابتة.",
+                "en": "The first time I knew the exact grams of protein instead of guessing. I added 4 kg of mass in 11 weeks and fat stayed about the same."
+              },
+              "notes.name": {
+                "ar": "محمد الزهراني",
+                "en": "Mohammed Al-Zahrani"
+              },
+              "notes.meta": {
+                "ar": "الرياض · ستاك الضخامة",
+                "en": "Riyadh · mass stack"
+              },
+              "notes.initial": {
+                "ar": "م",
+                "en": "M"
+              }
+            },
+            {
+              "notes.stars": {
+                "ar": "★★★★★",
+                "en": "★★★★★"
+              },
+              "notes.quote": {
+                "ar": "التقرير المختبري موجود فعلاً وبرقم الدفعة. فحصته قبل ما أشتري وهذا اللي خلاني أثق.",
+                "en": "The lab report is really there, with the batch number. I checked it before buying, and that is what made me trust it."
+              },
+              "notes.name": {
+                "ar": "عبدالله الدوسري",
+                "en": "Abdullah Al-Dosari"
+              },
+              "notes.meta": {
+                "ar": "جدة · واي آيزوليت",
+                "en": "Jeddah · whey isolate"
+              },
+              "notes.initial": {
+                "ar": "ع",
+                "en": "A"
+              }
+            },
+            {
+              "notes.stars": {
+                "ar": "★★★★☆",
+                "en": "★★★★☆"
+              },
+              "notes.quote": {
+                "ar": "قبل التمرين قوي وجرعاته واضحة. حسمت نجمة لأن طعم القهوة أقوى مما توقعت.",
+                "en": "The pre-workout is strong and the doses are clear. I dropped a star because the coffee flavor is stronger than I expected."
+              },
+              "notes.name": {
+                "ar": "فهد العتيبي",
+                "en": "Fahad Al-Otaibi"
+              },
+              "notes.meta": {
+                "ar": "الدمام · قبل التمرين",
+                "en": "Dammam · pre-workout"
+              },
+              "notes.initial": {
+                "ar": "ف",
+                "en": "F"
+              }
+            },
+            {
+              "notes.stars": {
+                "ar": "★★★★★",
+                "en": "★★★★★"
+              },
+              "notes.quote": {
+                "ar": "اخترت خطة خسارة الدهون وكان البروتين مرتفعاً بشكل مريح. نزلت ٦ كيلو مع احتفاظي بأرقام الرفع.",
+                "en": "I chose the fat-loss plan and the protein was comfortably high. I dropped 6 kg and kept my lifting numbers."
+              },
+              "notes.name": {
+                "ar": "سارة المالكي",
+                "en": "Sara Al-Malki"
+              },
+              "notes.meta": {
+                "ar": "الخبر · ستاك التنشيف",
+                "en": "Khobar · cut stack"
+              },
+              "notes.initial": {
+                "ar": "س",
+                "en": "S"
+              }
+            },
+            {
+              "notes.stars": {
+                "ar": "★★★★★",
+                "en": "★★★★★"
+              },
+              "notes.quote": {
+                "ar": "أنا لاعب نصف ماراثون والفحص المطابق لقائمة المنشطات نقطة حسّاسة لي. وجدته موثّقاً وهذا نادر محلياً.",
+                "en": "I run the half marathon and the banned-list screen matters to me. It was documented, which is rare locally."
+              },
+              "notes.name": {
+                "ar": "تركي الحربي",
+                "en": "Turki Al-Harbi"
+              },
+              "notes.meta": {
+                "ar": "أبها · قدرة تحمّل",
+                "en": "Abha · endurance"
+              },
+              "notes.initial": {
+                "ar": "ت",
+                "en": "T"
+              }
+            },
+            {
+              "notes.stars": {
+                "ar": "★★★★★",
+                "en": "★★★★★"
+              },
+              "notes.quote": {
+                "ar": "المدرّب المرافق راجع جدولي مرتين بالشهر الأول مجاناً. خدمة ما توقعتها من متجر مكملات.",
+                "en": "The coach reviewed my plan twice in the first month for free. I did not expect that from a supplement store."
+              },
+              "notes.name": {
+                "ar": "راكان القحطاني",
+                "en": "Rakan Al-Qahtani"
+              },
+              "notes.meta": {
+                "ar": "بريدة · لياقة عامة",
+                "en": "Buraidah · general fitness"
+              },
+              "notes.initial": {
+                "ar": "ر",
+                "en": "R"
+              }
+            }
+          ]
+        },
+        {
+          "id": "bg_color",
+          "type": "string",
+          "format": "color",
+          "inputType": "color",
+          "label": "لون الخلفية",
+          "icon": "sicon-format-fill",
+          "required": false,
+          "description": null,
+          "value": ""
+        },
+        {
+          "id": "color_scheme",
+          "type": "items",
+          "format": "dropdown-list",
+          "source": "Manual",
+          "label": "وضع الألوان",
+          "icon": "sicon-list",
+          "required": false,
+          "description": "التلقائي يعرض القسم فاتحاً. اختر داكن دائماً لقسم بلون داكن.",
+          "options": [
+            {
+              "label": "تلقائي (فاتح)",
+              "value": "auto",
+              "key": "b5be2661-56fa-4e98-acd8-9d25e4671994"
+            },
+            {
+              "label": "فاتح دائماً",
+              "value": "light",
+              "key": "46c4c561-9252-43c0-9cb2-ea2cec3f8b9a"
+            },
+            {
+              "label": "داكن دائماً",
+              "value": "dark",
+              "key": "a7c50b53-8c83-47c9-a437-8d4d7746f5d2"
+            }
+          ],
+          "selected": [
+            {
+              "label": "تلقائي (فاتح)",
+              "value": "auto",
+              "key": "b5be2661-56fa-4e98-acd8-9d25e4671994"
+            }
+          ],
+          "value": [
+            {
+              "label": "تلقائي (فاتح)",
+              "value": "auto",
+              "key": "b5be2661-56fa-4e98-acd8-9d25e4671994"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "صف الضمانات",
+      "icon": "sicon-star2",
+      "name": "proof-row",
+      "key": "5867d91a-b54a-4aa6-9f48-d8f6d4705071",
+      "image": "",
+      "props": {
+        "min-height": "280px"
+      },
+      "fields": [
+        {
+          "id": "kicker",
+          "type": "string",
+          "format": "text",
+          "label": "سطر صغير",
+          "icon": "sicon-format-text-alt",
+          "multilanguage": true,
+          "required": false,
+          "description": null,
+          "minLength": 0,
+          "maxLength": 180,
+          "value": {
+            "ar": "٠٤ / ضماناتنا",
+            "en": "04 / our guarantees"
+          }
+        },
+        {
+          "id": "title",
+          "type": "string",
+          "format": "text",
+          "label": "العنوان",
+          "icon": "sicon-format-text-alt",
+          "multilanguage": true,
+          "required": false,
+          "description": null,
+          "minLength": 0,
+          "maxLength": 180,
+          "value": {
+            "ar": "أربعة أشياء لا نتهاون فيها",
+            "en": "Four things we do not bend on"
+          }
+        },
+        {
+          "id": "items",
+          "type": "collection",
+          "format": "collection",
+          "required": true,
+          "minLength": 1,
+          "maxLength": 4,
+          "item_label": "ضمان",
+          "fields": [
+            {
+              "id": "items.mark",
+              "type": "string",
+              "format": "text",
+              "label": "الرمز",
+              "icon": "sicon-format-text-alt",
+              "multilanguage": true,
+              "required": false,
+              "description": null,
+              "minLength": 0,
+              "maxLength": 8,
+              "value": {
+                "ar": "🧪",
+                "en": "🧪"
+              }
+            },
+            {
+              "id": "items.title",
+              "type": "string",
+              "format": "text",
+              "label": "العنوان",
+              "icon": "sicon-format-text-alt",
+              "multilanguage": true,
+              "required": false,
+              "description": null,
+              "minLength": 0,
+              "maxLength": 180,
+              "value": {
+                "ar": "تقرير مختبر لكل دفعة",
+                "en": "A lab report for every batch"
+              }
+            },
+            {
+              "id": "items.text",
+              "type": "string",
+              "format": "text",
+              "label": "السطر",
+              "icon": "sicon-format-text-alt",
+              "multilanguage": true,
+              "required": false,
+              "description": null,
+              "minLength": 0,
+              "maxLength": 80,
+              "value": {
+                "ar": "بمسح رمز العلبة",
+                "en": "scan the code on the tub"
+              }
+            }
+          ],
+          "value": [
+            {
+              "items.mark": {
+                "ar": "🧪",
+                "en": "🧪"
+              },
+              "items.title": {
+                "ar": "تقرير مختبر لكل دفعة",
+                "en": "A lab report for every batch"
+              },
+              "items.text": {
+                "ar": "بمسح رمز العلبة",
+                "en": "scan the code on the tub"
+              }
+            },
+            {
+              "items.mark": {
+                "ar": "📋",
+                "en": "📋"
+              },
+              "items.title": {
+                "ar": "جرعات معلنة بالملغرام",
+                "en": "Doses declared in milligrams"
+              },
+              "items.text": {
+                "ar": "بلا خلطات سرية",
+                "en": "no secret blends"
+              }
+            },
+            {
+              "items.mark": {
+                "ar": "↺",
+                "en": "↺"
+              },
+              "items.title": {
+                "ar": "استرجاع ١٤ يوم",
+                "en": "14-day returns"
+              },
+              "items.text": {
+                "ar": "حتى لو فُتحت العلبة",
+                "en": "even if the tub is open"
+              }
+            },
+            {
+              "items.mark": {
+                "ar": "📞",
+                "en": "📞"
+              },
+              "items.title": {
+                "ar": "مدرّب مرافق",
+                "en": "A coach alongside"
+              },
+              "items.text": {
+                "ar": "متابعة مجانية أول شهر",
+                "en": "a free first month of follow-up"
+              }
+            }
+          ]
+        },
+        {
+          "id": "bg_color",
+          "type": "string",
+          "format": "color",
+          "inputType": "color",
+          "label": "لون الخلفية",
+          "icon": "sicon-format-fill",
+          "required": false,
+          "description": null,
+          "value": ""
+        },
+        {
+          "id": "color_scheme",
+          "type": "items",
+          "format": "dropdown-list",
+          "source": "Manual",
+          "label": "وضع الألوان",
+          "icon": "sicon-list",
+          "required": false,
+          "description": "التلقائي يعرض القسم فاتحاً. اختر داكن دائماً لقسم بلون داكن.",
+          "options": [
+            {
+              "label": "تلقائي (فاتح)",
+              "value": "auto",
+              "key": "b5be2661-56fa-4e98-acd8-9d25e4671994"
+            },
+            {
+              "label": "فاتح دائماً",
+              "value": "light",
+              "key": "46c4c561-9252-43c0-9cb2-ea2cec3f8b9a"
+            },
+            {
+              "label": "داكن دائماً",
+              "value": "dark",
+              "key": "a7c50b53-8c83-47c9-a437-8d4d7746f5d2"
+            }
+          ],
+          "selected": [
+            {
+              "label": "تلقائي (فاتح)",
+              "value": "auto",
+              "key": "b5be2661-56fa-4e98-acd8-9d25e4671994"
+            }
+          ],
+          "value": [
+            {
+              "label": "تلقائي (فاتح)",
+              "value": "auto",
+              "key": "b5be2661-56fa-4e98-acd8-9d25e4671994"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "خطوات المختبر",
+      "icon": "sicon-list",
+      "name": "lab-steps",
+      "key": "0402cb70-af00-480b-a5d2-15a53d9e3f9a",
+      "image": "",
+      "props": {
+        "min-height": "420px"
+      },
+      "fields": [
+        {
+          "id": "anchor",
+          "type": "string",
+          "format": "text",
+          "label": "معرّف القسم في الرابط",
+          "icon": "sicon-format-text-alt",
+          "multilanguage": false,
+          "required": false,
+          "description": null,
+          "minLength": 0,
+          "maxLength": 80,
+          "value": "labs"
+        },
+        {
+          "id": "kicker",
+          "type": "string",
+          "format": "text",
+          "label": "سطر صغير",
+          "icon": "sicon-format-text-alt",
+          "multilanguage": true,
+          "required": false,
+          "description": null,
+          "minLength": 0,
+          "maxLength": 180,
+          "value": {
+            "ar": "٠٢ / الشفافية",
+            "en": "02 / transparency"
+          }
+        },
+        {
+          "id": "title",
+          "type": "string",
+          "format": "text",
+          "label": "العنوان",
+          "icon": "sicon-format-text-alt",
+          "multilanguage": true,
+          "required": false,
+          "description": null,
+          "minLength": 0,
+          "maxLength": 180,
+          "value": {
+            "ar": "أربع خطوات قبل أن تصل العلبة إليك",
+            "en": "Four steps before the tub reaches you"
+          }
+        },
+        {
+          "id": "text",
+          "type": "string",
+          "format": "textarea",
+          "label": "النص",
+          "icon": "sicon-paragraph",
+          "multilanguage": true,
+          "required": false,
+          "description": null,
+          "minLength": 0,
+          "maxLength": 1200,
+          "value": {
+            "ar": "الملصق وحده لا يكفي. هذه هي سلسلة الإثبات.",
+            "en": "The label is not enough. This is the chain of proof."
+          }
+        },
+        {
+          "id": "items",
+          "type": "collection",
+          "format": "collection",
+          "required": true,
+          "minLength": 1,
+          "maxLength": 6,
+          "item_label": "خطوة",
+          "fields": [
+            {
+              "id": "items.mark",
+              "type": "string",
+              "format": "text",
+              "label": "الرقم",
+              "icon": "sicon-format-text-alt",
+              "multilanguage": true,
+              "required": false,
+              "description": null,
+              "minLength": 0,
+              "maxLength": 8,
+              "value": {
+                "ar": "٠١",
+                "en": "01"
+              }
+            },
+            {
+              "id": "items.title",
+              "type": "string",
+              "format": "text",
+              "label": "العنوان",
+              "icon": "sicon-format-text-alt",
+              "multilanguage": true,
+              "required": false,
+              "description": null,
+              "minLength": 0,
+              "maxLength": 180,
+              "value": {
+                "ar": "تحليل مختبر مستقل لكل دفعة",
+                "en": "An independent lab test for every batch"
+              }
+            },
+            {
+              "id": "items.text",
+              "type": "string",
+              "format": "textarea",
+              "label": "النص",
+              "icon": "sicon-paragraph",
+              "multilanguage": true,
+              "required": false,
+              "description": null,
+              "minLength": 0,
+              "maxLength": 1200,
+              "value": {
+                "ar": "كل رقم دفعة له تقرير يعرض نسبة البروتين الفعلية والمعادن الثقيلة.",
+                "en": "Every batch number has a report for measured protein and heavy metals."
+              }
+            }
+          ],
+          "value": [
+            {
+              "items.mark": {
+                "ar": "٠١",
+                "en": "01"
+              },
+              "items.title": {
+                "ar": "تحليل مختبر مستقل لكل دفعة",
+                "en": "An independent lab test for every batch"
+              },
+              "items.text": {
+                "ar": "كل رقم دفعة له تقرير PDF يعرض نسبة البروتين الفعلية والمعادن الثقيلة. تجده بمسح رمز العلبة.",
+                "en": "Each batch number has a PDF for measured protein and heavy metals. Scan the code on the tub."
+              }
+            },
+            {
+              "items.mark": {
+                "ar": "٠٢",
+                "en": "02"
+              },
+              "items.title": {
+                "ar": "جرعات معلنة بالكامل",
+                "en": "Every dose is declared"
+              },
+              "items.text": {
+                "ar": "لا وجود لعبارة «خلطة خاصة» في أي منتج. كل مكوّن مكتوب بالملغرام.",
+                "en": "No product says “proprietary blend”. Every ingredient is written in milligrams."
+              }
+            },
+            {
+              "items.mark": {
+                "ar": "٠٣",
+                "en": "03"
+              },
+              "items.title": {
+                "ar": "خالٍ من المواد المحظورة",
+                "en": "Screened against banned substances"
+              },
+              "items.text": {
+                "ar": "فحص مطابق لقائمة الوكالة العالمية لمكافحة المنشطات، مهم للرياضيين المسجّلين.",
+                "en": "Screened against the World Anti-Doping Agency list, which matters for registered athletes."
+              }
+            },
+            {
+              "items.mark": {
+                "ar": "٠٤",
+                "en": "04"
+              },
+              "items.title": {
+                "ar": "تاريخ إنتاج لا تاريخ استيراد",
+                "en": "A production date, not an import date"
+              },
+              "items.text": {
+                "ar": "نطبع تاريخ التصنيع الحقيقي، ولا نستقبل دفعة مضى على إنتاجها أكثر من ٩٠ يوماً.",
+                "en": "We print the real manufacture date and do not accept a batch older than 90 days."
+              }
+            }
+          ]
+        },
+        {
+          "id": "bg_color",
+          "type": "string",
+          "format": "color",
+          "inputType": "color",
+          "label": "لون الخلفية",
+          "icon": "sicon-format-fill",
+          "required": false,
+          "description": null,
+          "value": ""
+        },
+        {
+          "id": "color_scheme",
+          "type": "items",
+          "format": "dropdown-list",
+          "source": "Manual",
+          "label": "وضع الألوان",
+          "icon": "sicon-list",
+          "required": false,
+          "description": "التلقائي يعرض القسم فاتحاً. اختر داكن دائماً لقسم بلون داكن.",
+          "options": [
+            {
+              "label": "تلقائي (فاتح)",
+              "value": "auto",
+              "key": "b5be2661-56fa-4e98-acd8-9d25e4671994"
+            },
+            {
+              "label": "فاتح دائماً",
+              "value": "light",
+              "key": "46c4c561-9252-43c0-9cb2-ea2cec3f8b9a"
+            },
+            {
+              "label": "داكن دائماً",
+              "value": "dark",
+              "key": "a7c50b53-8c83-47c9-a437-8d4d7746f5d2"
+            }
+          ],
+          "selected": [
+            {
+              "label": "تلقائي (فاتح)",
+              "value": "auto",
+              "key": "b5be2661-56fa-4e98-acd8-9d25e4671994"
+            }
+          ],
+          "value": [
+            {
+              "label": "تلقائي (فاتح)",
+              "value": "auto",
+              "key": "b5be2661-56fa-4e98-acd8-9d25e4671994"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "title": "ساعة الإطلاق (عدّاد العرض)",
       "icon": "sicon-timer",
       "name": "drop-clock",

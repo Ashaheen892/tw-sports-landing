@@ -3,7 +3,7 @@ import { property } from "lit/decorators.js";
 import { getCollectionItems, getConfig, localizedString, t, watchLocale } from "../../utils/config.js";
 import { Deck } from "../../utils/deck.js";
 import { renderCta, schemeOf } from "../../utils/landing.js";
-import { baseCss, injectFonts, injectStyles, sectionStyle } from "../../utils/styles.js";
+import { lazyMode, baseCss, injectFonts, injectStyles, sectionStyle } from "../../utils/styles.js";
 import { emptyCopy } from "../../utils/ui.js";
 import { clipUrl, frameSrc } from "../../utils/video.js";
 
@@ -65,7 +65,7 @@ export default class DropSlider extends LitElement {
   private media(slide: Slide, total: number) {
     const kind = Deck.kindOf(slide.video);
     if (kind === "image") return slide.image ? html`<img src=${slide.image} alt=${slide.alt || slide.title} />` : nothing;
-    if (kind === "frame") return html`<iframe src=${frameSrc(slide.video)} title=${slide.alt || slide.title} allow="autoplay; encrypted-media; picture-in-picture" loading="lazy"></iframe>`;
+    if (kind === "frame") return html`<iframe src=${frameSrc(slide.video)} title=${slide.alt || slide.title} allow="autoplay; encrypted-media; picture-in-picture" loading=${lazyMode()}></iframe>`;
     return html`<video src=${slide.video} poster=${slide.image || nothing} .muted=${!this.deck.sound} autoplay playsinline preload="metadata" ?loop=${total < 2 || this.deck.reduced}
         aria-label=${slide.alt || slide.title} @timeupdate=${this.deck.progress} @ended=${() => this.deck.go(1)} @error=${this.deck.fail}></video>
       <button type="button" class="sp-drop-sound" @click=${() => this.deck.toggleSound()}>${this.deck.sound ? t({ ar: "كتم", en: "Mute" }) : t({ ar: "🔊 الصوت", en: "🔊 Sound" })}</button>`;

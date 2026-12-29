@@ -493,6 +493,17 @@ components.splice(1, 0,
 
 for (const component of components) component.fields.push(scheme());
 
+/** Applies the values a template changes in one section, such as its colours or heading. */
+function tune(component, values) {
+  for (const [id, value] of Object.entries(values || {})) {
+    const field = component.fields.find((item) => item.id === id);
+    if (!field) throw new Error(`${component.name}: no field ${id}`);
+    if (field.format === "dropdown-list") field.value = field.selected = field.options.filter((item) => item.value === value);
+    else field.value = value;
+  }
+  return component;
+}
+
 const templates = [
   {
     name: "quwa",
@@ -506,7 +517,7 @@ const templates = [
     id: "234185c0-ee92-44de-87f5-cc8a60b30091",
     is_default: false,
     primary_color: "#08090a",
-    order: ["drop-slider", "plan-board", "session-reels", "drop-clock", "stack-faq", "final-rep"],
+    order: ["drop-slider", "plan-board", "session-reels", "stack-grid", "result-notes", "proof-row", "lab-steps", "drop-clock", "stack-faq", "final-rep"],
   },
 ];
 
@@ -520,8 +531,8 @@ const previousTemplates = new Map((previous.templates || []).map((item) => [item
 const bundle = {
   name: { ar: "مجموعة الرياضة", en: "Sports Collection" },
   description: {
-    ar: "صفحتان لمكملات رياضية. قوّة تعرض الخطة والمنتجات والتحاليل، وخطة تختصر الطريق إلى الحاسبة والعرض.",
-    en: "Two landing pages for sports supplements. Quwa shows the plan, the products, and the lab steps. Khutta goes straight to the calculator and the offer.",
+    ar: "صفحتان لمكملات رياضية. قوّة تعرض الخطة والمنتجات والتحاليل، وخطة تبدأ بسلايدر العروض والحاسبة ثم المنتجات والنتائج.",
+    en: "Two landing pages for sports supplements. Quwa shows the plan, the products, and the lab steps. Khutta opens with the offer slider and the calculator, then the products and results.",
   },
   author: {
     name: "Saji",
@@ -529,7 +540,7 @@ const bundle = {
     url: "https://saji-tech.com/",
   },
   author_email: "sajispprt@gmail.com",
-  support_url: "https://github.com/Ashaheen892/tw-sports-landing",
+  support_url: "https://saji-tech.com/",
   repository: "https://github.com/Ashaheen892/tw-sports-landing",
   features: ["landing-page-templates"],
   components,
@@ -553,7 +564,7 @@ fs.mkdirSync(new URL("../templates/", import.meta.url), { recursive: true });
 fs.mkdirSync(new URL("../public/", import.meta.url), { recursive: true });
 const byName = new Map(components.map((component) => [component.name, component]));
 for (const template of templates) {
-  const list = template.order.map((name) => structuredClone(byName.get(name)));
+  const list = template.order.map((name) => tune(structuredClone(byName.get(name)), template.tune?.[name]));
   fs.writeFileSync(new URL(`../templates/${template.name}.json`, import.meta.url), `${JSON.stringify({ id: template.id, components: list }, null, 2)}\n`);
 }
 fs.writeFileSync(new URL("../public/twilight-bundle.json", import.meta.url), `${JSON.stringify(bundle, null, 4)}\n`);
